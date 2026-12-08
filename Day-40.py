@@ -5,7 +5,7 @@ replace text efficiency..
 
 Python provides a built-in-module-in module--> re --> Web Development,
 Data Validation, Data Cleaning and Text Processing
-'''
+
 #\w--->Any word character (letters,underscore,digits)----> [a-zA-Z0-9]
 #\d----> Any digit [0-9]
 #\W----> Any non word character (spaces,symbols) --->[^a-zA-Z0-9]
@@ -84,11 +84,11 @@ print(k)
 l=re.findall(r"\W+",text) #it returns symbols as \W--> matches it
 print(l)
 print(*l)
-'''
+
 import re
 #res.sub() --> it will substitute the given matched pattern
 #replaces the matched text --> replaces all the occurances
-'''
+
 text = "I love cat and the cat is in the room,the cat is sleeping."
 result = re.sub(r"cat","dog",text)
 print(result)
@@ -151,8 +151,27 @@ for i in pattern.findall(text):
     print(i)
 for i in pattern.finditer(text):
     print(i.group(),i.start(),i.end())
-
+'''
 #Tasks:
+import re
 #PAN Validation --> Validate the input as PAN Number
+'''
+pan = input("Enter PAN Number: ")
+if re.fullmatch(r"^[A-Z]{5}[0-9]{4}[A-Z]$",pan):
+    print("Valid PAN Number")
+else:
+    print("Invalid PAN Number")
+
 #Aadhaar Validation --> must contain 12 digits
+aadhaar = input("Enter Aadhaar Number: ")
+if re.fullmatch(r"^[2-9]\d{11}$",aadhaar):
+    print("Valid Aadhaar Number")
+else:
+    print("Invalid Aadhaar Number")
+'''
 #Username validation --> only alphabets,digits,underscore,no spaces,no symbol
+username = input("Enter Username: ")
+if re.fullmatch(r"^\w+$",username):
+    print("Valid Username")
+else:
+    print("Invalid Username")
