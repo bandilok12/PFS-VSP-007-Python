@@ -5,6 +5,7 @@ The System should allow students to enroll in courses,view their course schedule
 and check their grades...Faculty members should be able to view their course assignments
 and student roasters...
 '''
+import json
 #Define the classes
 class University:
     num_universities = 0  #class variable
@@ -51,6 +52,7 @@ class Student:
         self.courses = []
     def enroll(self,course):
         self.courses.append(course)
+        course.add_student(self)  #updating the existing method
     def view_schedule(self):
         print("Course Schedule")
         for course in self.courses:
@@ -112,10 +114,62 @@ university.add_department(department)
 department.add_course(course1)
 department.add_course(course2)
 department.add_course(course3)
-print("----> Welcome to University Management System ---->")
-print("Number of Universities:",University.get_num_universities())
-print("Department Type:",Department.get_department_type())
-print("Faculty Type:",Faculty.get_faculty_type())
-student1.view_schedule()
-student2.view_schedule()
-student3.view_schedule()
+#print("----> Welcome to University Management System ---->")
+#print("Number of Universities:",University.get_num_universities())
+#print("Department Type:",Department.get_department_type())
+#print("Faculty Type:",Faculty.get_faculty_type())
+#student1.view_schedule()
+#student2.view_schedule()
+#student3.view_schedule()
+
+#We will store all the above results in a dictionary
+students = [student1,student2,student3]
+faculty_members = [faculty1,faculty2,faculty3]
+courses = [course1,course2,course3]
+results = {
+    "University" : university.name,
+    "Department" : department.name,
+    "Students" : [],
+    "faculty": [],
+    "courses" : []}
+#Store student details
+for student in students:
+    results["Students"].append({
+        "student_id" : student.student_id,
+        "name" : student.name,
+        "major" : student.major,
+        "gpa" : student.gpa,
+        "courses" : [course.name for course in student.courses]})
+#Store faculty details
+for faculty in faculty_members:
+    results["faculty"].append({
+        "faculty_id" : faculty.faculty_id,
+        "name" : faculty.name,
+        "department" : faculty.department.name,
+        "courses" : [course.name for course in faculty.courses]})
+#Store course details
+for course in courses:
+    results["courses"].append({
+        "course_id" : course.course_id,
+        "name" : course.name,
+        "credits" : course.credits,
+        "schedule" : course.schedule,
+        "students" : [
+            student.name for student in course.students]})
+#Store JSON data in a txt file
+with open("results.txt","w",encoding="utf-8") as file:
+    json.dump(results,file,indent=4)
+print("Results Stored Successfully")
+
+#Read the stored results
+with open("results.txt",encoding="utf-8") as file:
+    data = json.load(file)
+print(json.dumps(data,indent=5))
+
+#json.dump() --> Write Python data into file
+#json.load() --> Read JSON data from file
+#json.dumps() --> Convert Python data into JSON string
+#json.loads() --> Convert a JSON string into Python data
+
+#OOP Classes --> Object Creation --> Enrollments --> Dictionary -->
+#JSON Serialization --> File Storage
