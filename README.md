@@ -2,7 +2,7 @@
 
 Welcome to my Python Learning repository!
 
-This repository documents my learning journey through Python programming and MySQL database management. It includes technical concepts, practical examples, programming exercises, SQL queries, and database projects.
+This repository documents my learning journey through Python programming. It includes technical concepts, practical examples, programming exercises.
 
 The content is organized topic-wise to support structured learning, continuous practice, and easy revision. My objective is to strengthen programming fundamentals, develop problem-solving skills, and gain practical experience through hands-on implementation.
 
